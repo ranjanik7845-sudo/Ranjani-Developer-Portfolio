@@ -939,14 +939,3 @@ img {
     --border: #dfd0ef;
     --accent: #8752cc;
 }
-.hero-content {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    color: white !important;
-}
-
-.hero h1,
-.hero p {
-    color: white;
-}
