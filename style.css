@@ -925,43 +925,97 @@ img {
     }
 }
 
-/* LIGHT THEME */
 
-[data-theme="light"] {
+/* =================================
+   COMPLETE LIGHT AND DARK THEME
+================================= */
+
+/* Dark theme - default */
+:root,
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #100b1d;
+    --surface: #1b1329;
+    --surface-light: #261a38;
+    --card-color: #1d1530;
+
+    --purple: #a981df;
+    --purple-dark: #7041a0;
+    --lavender: #ddc8fa;
+    --white: #faf7ff;
+    --muted: #c4b5d5;
+
+    --border: #423052;
+    --border-color: rgba(181, 138, 255, 0.2);
+    --accent: #d5b7ff;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Light theme */
+html[data-theme="light"] {
+    color-scheme: light;
+
     --bg: #f7f2ff;
     --surface: #ffffff;
     --surface-light: #eee4fa;
+    --card-color: #ffffff;
+
     --purple: #8752cc;
     --purple-dark: #7041a0;
     --lavender: #68409c;
     --white: #241537;
     --muted: #665777;
+
     --border: #dfd0ef;
+    --border-color: #dfd0ef;
     --accent: #8752cc;
+    --shadow-color: rgba(80, 50, 110, 0.12);
 }
 
+/* Apply theme to page */
+body {
+    background:
+        radial-gradient(
+            ellipse at 15% 5%,
+            rgba(112, 65, 160, 0.12),
+            transparent 35%
+        ),
+        var(--bg);
 
-/* LIGHT AND DARK THEME */
-
-:root {
-    color-scheme: dark;
+    color: var(--white);
 }
 
-:root[data-theme="light"] {
-    color-scheme: light;
-    --bg: #f7f3ff;
-    --white: #241638;
-    --card-color: #ffffff;
-    --border-color: #e3d7f5;
+/* Header */
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
 }
 
-/* Theme toggle button */
+/* Cards and sections */
+.skill-card,
+.project-card,
+.content-card,
+.contact-info,
+.contact-form {
+    background: var(--surface);
+    border-color: var(--border);
+}
 
+/* Contact inputs */
+.form-group input,
+.form-group textarea {
+    background: var(--bg);
+    color: var(--white);
+    border-color: var(--border);
+}
+
+/* Theme button */
 .theme-toggle {
     padding: 9px 16px;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border);
     border-radius: 25px;
-    background: var(--card-color);
+    background: var(--surface-light);
     color: var(--white);
     font-family: inherit;
     font-size: 14px;
@@ -971,41 +1025,24 @@ img {
 
 .theme-toggle:hover {
     transform: translateY(-2px);
-    border-color: #b794f4;
+    border-color: var(--purple);
 }
 
 /* Smooth theme transition */
-
 body,
 .site-header,
-.card,
+.skill-card,
+.project-card,
+.content-card,
 .contact-info,
 .contact-form {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Mobile theme button */
-
-@media (max-width: 600px) {
+@media (max-width: 650px) {
     .theme-toggle {
         font-size: 12px;
         padding: 7px 12px;
     }
-}
-/* LIGHT MODE THEME */
-
-html[data-theme="light"] {
-    --bg: #f7f3ff;
-    --white: #241638;
-    --card-color: #ffffff;
-    --border-color: #e3d7f5;
-}
-
-/* DARK MODE THEME */
-
-html[data-theme="dark"] {
-    --bg: #100b1d;
-    --white: #ffffff;
-    --card-color: #1c1430;
-    --border-color: #35264d;
 }
