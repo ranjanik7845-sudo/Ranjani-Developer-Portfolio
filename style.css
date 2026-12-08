@@ -939,3 +939,66 @@ img {
     --border: #dfd0ef;
     --accent: #8752cc;
 }
+.hero-content {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: white !important;
+}
+
+.hero h1,
+.hero p {
+    color: white;
+}
+
+/* LIGHT AND DARK THEME */
+
+:root {
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f7f3ff;
+    --white: #241638;
+    --card-color: #ffffff;
+    --border-color: #e3d7f5;
+}
+
+/* Theme toggle button */
+
+.theme-toggle {
+    padding: 9px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    background: var(--card-color);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    border-color: #b794f4;
+}
+
+/* Smooth theme transition */
+
+body,
+.site-header,
+.card,
+.contact-info,
+.contact-form {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Mobile theme button */
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+}
