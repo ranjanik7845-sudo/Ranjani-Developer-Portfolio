@@ -939,7 +939,17 @@ img {
     --border: #dfd0ef;
     --accent: #8752cc;
 }
+.hero-content {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: white !important;
+}
 
+.hero h1,
+.hero p {
+    color: white;
+}
 
 /* LIGHT AND DARK THEME */
 
@@ -991,4 +1001,21 @@ body,
         font-size: 12px;
         padding: 7px 12px;
     }
+}
+/* LIGHT MODE THEME */
+
+html[data-theme="light"] {
+    --bg: #f7f3ff;
+    --white: #241638;
+    --card-color: #ffffff;
+    --border-color: #e3d7f5;
+}
+
+/* DARK MODE THEME */
+
+html[data-theme="dark"] {
+    --bg: #100b1d;
+    --white: #ffffff;
+    --card-color: #1c1430;
+    --border-color: #35264d;
 }
